@@ -6,10 +6,10 @@ const NavbarData = {
     { title: "Projects", path: "/projects" },
     { title: "Skills", path: "/skills" },
     { title: "Experience", path: "/experience" },
-    { title: "Contact", path: "/contact" },
+    { title: "", path: "/contact" },
   ],
   button: {
-    title: "Hire Me",
+    title: "Contect Me",
     path: "/contact",
   },
 };

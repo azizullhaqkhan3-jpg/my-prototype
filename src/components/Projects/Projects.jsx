@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import ProjectsData from "./ProjectsData";
 
@@ -5,6 +6,7 @@ function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
 
+  // Filter Projects
   const filteredProjects =
     activeFilter === "All"
       ? ProjectsData.projects
@@ -15,14 +17,21 @@ function Projects() {
   return (
     <section className="section-padding">
       <div className="container">
+
+        {/* Section Heading */}
         <div className="section-heading text-center mb-5">
           <p className="text-primary fw-semibold text-uppercase small">
             {ProjectsData.subtitle}
           </p>
-          <h1 className="fw-bold">{ProjectsData.title}</h1>
+
+          <h1 className="fw-bold">
+            {ProjectsData.title}
+          </h1>
+
           <div className="heading-line mx-auto" />
         </div>
 
+        {/* Category Filters */}
         <div className="d-flex justify-content-center flex-wrap gap-2 mb-5">
           {ProjectsData.filters.map((filter) => (
             <button
@@ -40,29 +49,54 @@ function Projects() {
           ))}
         </div>
 
+        {/* Projects Cards */}
         <div className="row g-4">
           {filteredProjects.map((project) => (
             <div className="col-md-6 col-lg-4" key={project.id}>
+
               <div className="card project-card h-100 border-0 shadow-sm">
-                <img
-                  src={project.image}
-                  className="card-img-top project-image"
-                  alt={project.title}
-                />
+
+                {/* Clickable Project Image */}
+                {project.demoUrl ? (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title} website`}
+                  >
+                    <img
+                      src={project.image}
+                      className="card-img-top project-image"
+                      alt={project.title}
+                      style={{ cursor: "pointer" }}
+                    />
+                  </a>
+                ) : (
+                  <img
+                    src={project.image}
+                    className="card-img-top project-image"
+                    alt={project.title}
+                  />
+                )}
 
                 <div className="card-body p-4 d-flex flex-column">
+
+                  {/* Category */}
                   <span className="badge bg-primary-subtle text-primary align-self-start mb-3">
                     {project.category}
                   </span>
 
+                  {/* Title */}
                   <h5 className="card-title fw-bold">
                     {project.title}
                   </h5>
 
+                  {/* Description */}
                   <p className="card-text text-secondary">
                     {project.description}
                   </p>
 
+                  {/* Technologies */}
                   <div className="d-flex flex-wrap gap-2 mb-4">
                     {project.technologies.map((tech) => (
                       <span
@@ -74,20 +108,25 @@ function Projects() {
                     ))}
                   </div>
 
+                  {/* Action Buttons */}
                   <div className="mt-auto d-flex flex-wrap gap-2">
+
+                    {/* View Details */}
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
                       onClick={() => setSelectedProject(project)}
                     >
+                      <i className="bi bi-info-circle me-1" />
                       View Details
                     </button>
 
+                    {/* GitHub */}
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="btn btn-outline-dark btn-sm"
                       >
                         <i className="bi bi-github me-1" />
@@ -95,16 +134,19 @@ function Projects() {
                       </a>
                     )}
 
+                    {/* Live Demo */}
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="btn btn-outline-primary btn-sm"
                       >
+                        <i className="bi bi-box-arrow-up-right me-1" />
                         Live Demo
                       </a>
                     )}
+
                   </div>
                 </div>
               </div>
@@ -112,6 +154,7 @@ function Projects() {
           ))}
         </div>
 
+        {/* No Projects Found */}
         {filteredProjects.length === 0 && (
           <p className="text-center text-secondary">
             No projects found in this category.
@@ -119,6 +162,7 @@ function Projects() {
         )}
       </div>
 
+      {/* Project Details Modal */}
       {selectedProject && (
         <div
           className="modal d-block"
@@ -126,7 +170,9 @@ function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          style={{ backgroundColor: "rgba(0,0,0,0.55)" }}
+          style={{
+            backgroundColor: "rgba(0,0,0,0.55)",
+          }}
           onClick={() => setSelectedProject(null)}
         >
           <div
@@ -135,6 +181,8 @@ function Projects() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="modal-content border-0 rounded-4">
+
+              {/* Modal Header */}
               <div className="modal-header">
                 <h5
                   className="modal-title fw-bold"
@@ -142,6 +190,7 @@ function Projects() {
                 >
                   {selectedProject.title}
                 </h5>
+
                 <button
                   type="button"
                   className="btn-close"
@@ -150,19 +199,45 @@ function Projects() {
                 />
               </div>
 
+              {/* Modal Body */}
               <div className="modal-body">
+
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
                   className="img-fluid rounded-3 mb-3"
                 />
-                <p>{selectedProject.description}</p>
-                <p className="small text-secondary">
-                  Technologies: {selectedProject.technologies.join(", ")}
+
+                <span className="badge bg-primary-subtle text-primary mb-3">
+                  {selectedProject.category}
+                </span>
+
+                <p>
+                  {selectedProject.description}
                 </p>
+
+                <p className="small text-secondary">
+                  <strong>Technologies:</strong>{" "}
+                  {selectedProject.technologies.join(", ")}
+                </p>
+
               </div>
 
+              {/* Modal Footer */}
               <div className="modal-footer">
+
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <i className="bi bi-eye me-1" />
+                    Visit Website
+                  </a>
+                )}
+
                 <button
                   type="button"
                   className="btn btn-secondary"
@@ -170,11 +245,13 @@ function Projects() {
                 >
                   Close
                 </button>
+
               </div>
             </div>
           </div>
         </div>
       )}
+
     </section>
   );
 }

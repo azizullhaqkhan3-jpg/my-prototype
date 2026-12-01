@@ -110,7 +110,7 @@ function Contact() {
                       className="form-control"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Enter your name"
+                      placeholder="Enter your Full name"
                       autoComplete="name"
                       required
                     />
@@ -127,7 +127,7 @@ function Contact() {
                       className="form-control"
                       value={form.email}
                       onChange={handleChange}
-                      placeholder="you@example.com"
+                      placeholder="you@gmail.com"
                       autoComplete="email"
                       required
                     />

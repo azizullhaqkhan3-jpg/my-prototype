@@ -4,7 +4,7 @@ const HomeData = {
   role: "Frontend Web Developer",
   description:
     "I create modern, responsive, and user-friendly websites using React.js, JavaScript, and Bootstrap.",
-  image: "/images/profile.jpg",
+  image: "/images/profile.jpeg",
   buttons: [
     {
       title: "Explore My Work",

@@ -1,18 +1,17 @@
 const ProjectsData = {
   title: "My Projects",
   subtitle: "Some things I've built",
-  filters: ["All", "Frontend", "Web Application", "UI Design"],
+  filters: ["All", "Web Application", "Frontend", "UI Design"],
   projects: [
     {
       id: 1,
-      title: "Portfolio Website",
+      title: "Notes App",
       description:
-        "A modern personal portfolio featuring responsive layouts and reusable components.",
+        "A modern personal notes-app featuring responsive layouts and reusable components.",
       image: "/images/project-1.png",
-      category: "Frontend",
-      technologies: ["React", "Bootstrap", "JavaScript"],
-      githubUrl: "https://github.com/yourusername/portfolio",
-      demoUrl: "",
+      category: "Web Application",
+      technologies: ["React","Node.js", "Bootstrap", "JavaScript"],
+      demoUrl: "https://aziz-notes.vercel.app",
     },
     {
       id: 2,
@@ -22,7 +21,6 @@ const ProjectsData = {
       image: "/images/project-2.png",
       category: "Web Application",
       technologies: ["React", "Bootstrap", "API"],
-      githubUrl: "https://github.com/yourusername/market-system",
       demoUrl: "",
     },
     {
