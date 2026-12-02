@@ -15,13 +15,13 @@ const ProjectsData = {
     },
     {
       id: 2,
-      title: "Market Management System",
+      title: "Parlor Shop",
       description:
-        "A web interface for organizing markets, shops, tenants, and payments.",
+        "Explore our beautiful collection of makeup, perfumes, skincare, jewelry, handbags and hair care products.",
       image: "/images/project-2.png",
-      category: "Web Application",
-      technologies: ["React", "Bootstrap", "API"],
-      demoUrl: "",
+      category: "Frontend",
+      technologies: ["React", "Bootstrap"],
+      demoUrl: "https://homegear-store.vercel.app",
     },
     {
       id: 3,
